@@ -205,13 +205,14 @@ class FinalBudgetController extends Controller
             if (!$reached && isset($entries[$key])) {
                 $progress = (float)$entries[$key]['progress'];
                 $incAC = (float)$entries[$key]['actual_cost'];
-                $incEV = ($progress / 100) * $incAC;
 
+                // AC (Cum) = running total of monthly actual costs
                 $cumAC += $incAC;
-                $cumEV += $incEV;
+                // EV (Cum) = AC (Cum) x Work %  (not a running sum of EVs)
+                $cumEV = $cumAC * ($progress / 100);
 
-                $chartAC[] = $incAC; // AC chart shows the monthly entry value, same as the table
-                $chartEV[] = $incEV; // EV chart shows the monthly entry value, same as the table
+                $chartAC[] = $cumAC;
+                $chartEV[] = $cumEV;
                 // S-Curve variances are based on cumulative PV (PV Cum)
                 $chartCV[] = $cumEV - $cumAC;
                 $chartSV[] = $cumEV - $cumPV;
@@ -220,8 +221,8 @@ class FinalBudgetController extends Controller
                     'label' => $m['label'],
                     'progress' => $progress,
                     'pv' => $cumPV, // PV (Cum)
-                    'ac' => $incAC,
-                    'ev' => $incEV,
+                    'ac' => $cumAC, // AC (Cum)
+                    'ev' => $cumEV, // EV (Cum)
                 ];
             } else {
                 $chartAC[] = null;
