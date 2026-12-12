@@ -201,7 +201,7 @@
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const ctx = document.getElementById('sCurveChart').getContext('2d');
-        
+
         const chartData = {
             labels: {!! json_encode($chartLabels) !!},
             datasets: [
