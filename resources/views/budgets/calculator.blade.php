@@ -103,7 +103,7 @@
                                         <tbody>
                                             <tr>
                                                 <td>Cost Variance (CV)</td>
-                                                <td class="font-weight-bold {{ $cv < 0 ? 'text-danger' : 'text-success' }}">{{ number_format($cv, 2) }}</td>
+                                                <td class="font-weight-bold {{ round($cv, 2) < 0 ? 'text-danger' : (round($cv, 2) == 0 ? 'text-primary' : 'text-success') }}">{{ number_format($cv, 2) }}</td>
                                                 <td class="small">EV - AC</td>
                                             </tr>
                                             <tr>
@@ -164,10 +164,11 @@
                                 <div class="col-12 mb-3">
                                     <span class="text-muted text-uppercase small d-block mb-1">Budget Status:</span>
                                     <p class="h6 font-weight-bold mb-0">
-                                        @if ($ac < $pv)
+                                        @php $cvRounded = round($cv, 2); @endphp
+                                        @if ($cvRounded > 0)
                                             <span class="text-success"><i class="fa fa-check-circle mr-1"></i> Your project is under budget</span>
-                                        @elseif ($ac == $pv)
-                                            <span class="text-primary"><i class="fa fa-info-circle mr-1"></i> Your project is on budget</span>
+                                        @elseif ($cvRounded == 0)
+                                            <span class="text-primary"><i class="fa fa-info-circle mr-1"></i> Your project is right on budget</span>
                                         @else
                                             <span class="text-danger"><i class="fa fa-exclamation-triangle mr-1"></i> Your project is over budget</span>
                                         @endif
