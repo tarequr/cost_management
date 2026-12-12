@@ -166,11 +166,11 @@
                                     <p class="h6 font-weight-bold mb-0">
                                         @php $cvRounded = round($cv, 2); @endphp
                                         @if ($cvRounded > 0)
-                                            <span class="text-success"><i class="fa fa-check-circle mr-1"></i> Your project is under budget</span>
+                                            <span class="text-success"><i class="fa fa-check-circle mr-1"></i> CV &gt; 0 (Positive): Your project is under budget</span>
                                         @elseif ($cvRounded == 0)
-                                            <span class="text-primary"><i class="fa fa-info-circle mr-1"></i> Your project is right on budget</span>
+                                            <span class="text-primary"><i class="fa fa-info-circle mr-1"></i> CV = 0: Your project is right on budget</span>
                                         @else
-                                            <span class="text-danger"><i class="fa fa-exclamation-triangle mr-1"></i> Your project is over budget</span>
+                                            <span class="text-danger"><i class="fa fa-exclamation-triangle mr-1"></i> CV &lt; 0 (Negative): Your project is over budget</span>
                                         @endif
                                     </p>
                                 </div>
