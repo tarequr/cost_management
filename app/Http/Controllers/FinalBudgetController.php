@@ -188,6 +188,9 @@ class FinalBudgetController extends Controller
         $chartSV = [];
         $rows = [];
 
+        // BAC = total final cost of the project
+        $bac = (float) $project->tasks->sum('cost');
+
         $cumPV = 0;
         $cumAC = 0;
         $cumEV = 0;
@@ -208,8 +211,8 @@ class FinalBudgetController extends Controller
 
                 // AC (Cum) = running total of monthly actual costs
                 $cumAC += $incAC;
-                // EV (Cum) = AC (Cum) x Work %  (not a running sum of EVs)
-                $cumEV = $cumAC * ($progress / 100);
+                // EV (Cum) = BAC x % of work done  (not a running sum of EVs)
+                $cumEV = $bac * ($progress / 100);
 
                 $chartAC[] = $cumAC;
                 $chartEV[] = $cumEV;
@@ -245,7 +248,6 @@ class FinalBudgetController extends Controller
         $cpi = $ac > 0 ? $ev / $ac : 0;
         $spi = $pv > 0 ? $ev / $pv : 0;
 
-        $bac = $project->tasks->sum('cost');
         $eac = $cpi > 0 ? $bac / $cpi : $bac;
 
         $totalDuration = count($months);
@@ -268,7 +270,7 @@ class FinalBudgetController extends Controller
             'bac' => $bac,
             'eac' => $eac,
             'est_duration' => $estDuration,
-            'progress' => $ac > 0 ? round($ev / $ac * 100, 2) : 0,
+            'progress' => $bac > 0 ? round($ev / $bac * 100, 2) : 0,
             'selectedMonth' => $selectedMonth,
             'rows' => $rows,
             'chartLabels' => $chartLabels,
