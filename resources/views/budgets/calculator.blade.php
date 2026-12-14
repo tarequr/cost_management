@@ -47,7 +47,7 @@
                                     <div class="card bg-warning p-3 mb-3 border-0">
                                         <span class="text-white-50 text-uppercase small">Earned Value (EV)</span>
                                         <p class="h4 font-weight-bold mb-0 text-white">{{ number_format($ev, 2) }}</p>
-                                        <small class="text-white-50">({{ $progress }}% of AC)</small>
+                                        <small class="text-white-50">({{ $progress }}% of BAC)</small>
                                     </div>
                                 </div>
                                 <div class="col-6">
